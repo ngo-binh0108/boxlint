@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boxlint"
+version = "0.1.0"
+description = "Find mistakes in YOLO object-detection datasets before they cost you a training run."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "ngo-binh0108"}]
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=5.4"]
+keywords = ["yolo", "object-detection", "dataset", "computer-vision", "lint", "ultralytics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pillow>=9"]
+
+[project.scripts]
+boxlint = "boxlint.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ngo-binh0108/boxlint"
+
+[tool.setuptools.packages.find]
+where = ["src"]
